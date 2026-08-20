@@ -1,0 +1,21 @@
+name: Test formulas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check formula syntax
+        run: ruby -c Formula/feishu-codex-bridge.rb
+      - name: Install formula
+        run: brew install --formula ./Formula/feishu-codex-bridge.rb
+      - name: Run formula test
+        run: brew test feishu-codex-bridge
