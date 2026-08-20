@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check formula syntax
         run: ruby -c Formula/feishu-codex-bridge.rb
+      - name: Add checkout as a tap
+        run: brew tap chengzeli7/tap "$GITHUB_WORKSPACE"
       - name: Install formula
-        run: brew install --formula ./Formula/feishu-codex-bridge.rb
+        run: brew install chengzeli7/tap/feishu-codex-bridge
       - name: Run formula test
-        run: brew test feishu-codex-bridge
+        run: brew test chengzeli7/tap/feishu-codex-bridge
