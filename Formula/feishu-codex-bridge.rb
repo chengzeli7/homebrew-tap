@@ -1,8 +1,8 @@
 class FeishuCodexBridge < Formula
   desc "Self-hosted Feishu/Lark remote control bridge for Codex Desktop"
   homepage "https://github.com/chengzeli7/feishu-codex-bridge"
-  url "https://github.com/chengzeli7/feishu-codex-bridge/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "875c5d75900bf2b080721d9f6d944e599de0545587c7391c21ddb67238a3d841"
+  url "https://github.com/chengzeli7/feishu-codex-bridge/archive/refs/tags/v0.1.4.tar.gz"
+  sha256 "fc6d10926a9978cc8cd14487aacf0e02f9de70b737765e898e62fb78e04a18ab"
   license "Apache-2.0"
 
   depends_on "node"
@@ -29,6 +29,6 @@ class FeishuCodexBridge < Formula
   end
 
   test do
-    assert_match "Feishu Codex Bridge v0.1.0", shell_output("#{bin}/feishu-codex-bridge --help")
+    assert_match "Feishu Codex Bridge v0.1.4", shell_output("#{bin}/feishu-codex-bridge --help")
   end
 end
